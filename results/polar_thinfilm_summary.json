@@ -1,0 +1,1166 @@
+{
+  "config": {
+    "seed": 42,
+    "lens": {
+      "name": "High-NA 0.75 N-LASF44 4-Element Diffraction-Limited Objective",
+      "glass": "N-LASF44",
+      "design_wavelength_um": 0.532,
+      "epd_mm": 15.0,
+      "target_efl_mm": 10.0
+    },
+    "coating": {
+      "wavelengths_nm": [
+        400.0,
+        420.0,
+        440.0,
+        460.0,
+        480.0,
+        500.0,
+        520.0,
+        532.0,
+        550.0,
+        575.0,
+        600.0,
+        625.0,
+        650.0,
+        675.0,
+        700.0,
+        720.0
+      ],
+      "aoi_bins_deg": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0
+      ],
+      "n_mgf2": 1.38,
+      "n_sio2": 1.46,
+      "n_tio2": 2.35,
+      "min_layer_nm": 14.0,
+      "max_layer_nm": 220.0
+    },
+    "optimization": {
+      "n_restarts": 10,
+      "steps_per_restart": 280,
+      "lr": 0.14,
+      "polar_w_r": 1.0,
+      "polar_w_d": 2.0,
+      "polar_w_delta": 5.0,
+      "robust_sigma_nm": 3.5,
+      "robust_mc_samples": 10
+    },
+    "analysis": {
+      "jones_grid_size": 49,
+      "psf_num_rays": 65,
+      "psf_grid_size": 256
+    },
+    "tolerancing": {
+      "mc_trials": 250,
+      "sigma_levels_nm": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "vectorial_mc_trials": 40,
+      "vectorial_sigma_nm": 3.0
+    }
+  },
+  "scalar_reference": {
+    "scalar_strehl": 0.9944808563044993,
+    "ideal_uniform_peak_irradiance": 10297681.0,
+    "n_valid_pupil_pixels": 3209.0,
+    "num_rays": 65
+  },
+  "objective_aoi_summary": {
+    "n_substrate": 1.8099403373247271,
+    "per_surface": [
+      {
+        "surface_index": 1,
+        "direction": "Air->Glass",
+        "local_aoi_median_deg": 24.866984319481606,
+        "local_aoi_max_deg": 33.49672204142167,
+        "air_equiv_aoi_median_deg": 24.866984319481606,
+        "air_equiv_aoi_max_deg": 33.49672204142167
+      },
+      {
+        "surface_index": 2,
+        "direction": "Glass->Air",
+        "local_aoi_median_deg": 19.470966281105348,
+        "local_aoi_max_deg": 27.070210552554204,
+        "air_equiv_aoi_median_deg": 37.10703189220236,
+        "air_equiv_aoi_max_deg": 55.45400914834075
+      },
+      {
+        "surface_index": 3,
+        "direction": "Air->Glass",
+        "local_aoi_median_deg": 41.65135052918406,
+        "local_aoi_max_deg": 62.13009020227833,
+        "air_equiv_aoi_median_deg": 41.65135052918406,
+        "air_equiv_aoi_max_deg": 62.13009020227833
+      },
+      {
+        "surface_index": 4,
+        "direction": "Glass->Air",
+        "local_aoi_median_deg": 9.102721969783513,
+        "local_aoi_max_deg": 14.174720856588637,
+        "air_equiv_aoi_median_deg": 16.63905727798884,
+        "air_equiv_aoi_max_deg": 26.309353492324387
+      },
+      {
+        "surface_index": 5,
+        "direction": "Air->Glass",
+        "local_aoi_median_deg": 17.74073971963083,
+        "local_aoi_max_deg": 28.135989184646018,
+        "air_equiv_aoi_median_deg": 17.74073971963083,
+        "air_equiv_aoi_max_deg": 28.135989184646018
+      },
+      {
+        "surface_index": 6,
+        "direction": "Glass->Air",
+        "local_aoi_median_deg": 2.3440024851233474,
+        "local_aoi_max_deg": 2.5726887927626034,
+        "air_equiv_aoi_median_deg": 4.245204433015776,
+        "air_equiv_aoi_max_deg": 4.659984545934316
+      },
+      {
+        "surface_index": 7,
+        "direction": "Air->Glass",
+        "local_aoi_median_deg": 26.156919627738453,
+        "local_aoi_max_deg": 39.35837615135718,
+        "air_equiv_aoi_median_deg": 26.156919627738453,
+        "air_equiv_aoi_max_deg": 39.35837615135718
+      },
+      {
+        "surface_index": 8,
+        "direction": "Glass->Air",
+        "local_aoi_median_deg": 18.791987109902664,
+        "local_aoi_max_deg": 24.59841575392986,
+        "air_equiv_aoi_median_deg": 35.66479042361483,
+        "air_equiv_aoi_max_deg": 48.88557752814556
+      }
+    ],
+    "aoi_grid_deg": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0
+    ],
+    "aoi_weights": [
+      0.05394488586222161,
+      0.1109869596341508,
+      0.10224137196833553,
+      0.10974970549426939,
+      0.12292337747756178,
+      0.12385905786859842,
+      0.10522343573239272,
+      0.07963245392294982,
+      0.061178338652971384,
+      0.04969480848028821,
+      0.03885562921534233,
+      0.02614819883561954,
+      0.015561776855298548
+    ],
+    "overall_air_equiv_median_deg": 22.78661521050137,
+    "overall_air_equiv_p95_deg": 50.831555248361674,
+    "overall_air_equiv_max_deg": 62.13009020227833
+  },
+  "designs": {
+    "ideal_rw_ceiling": {
+      "display_label": "Ideal (No Coating Loss / RW Ceiling)",
+      "kind": "ideal",
+      "layers_air_to_glass": [],
+      "tmm_metrics": {
+        "aoi_weighted_R_pct": 0.0,
+        "design_wl_aoi_R_pct": 0.0,
+        "normal_532_R_pct": 0.0,
+        "aoi_weighted_diattenuation": 0.0,
+        "aoi_weighted_retardance_deg": 0.0,
+        "design_wl_max_retardance_deg": 0.0,
+        "total_thickness_nm": 0.0,
+        "n_layers": 0
+      },
+      "jones_pupil_summary": {
+        "mean_transmittance": 0.9999999999999946,
+        "min_transmittance": 0.9999999999999569,
+        "mean_diattenuation": 8.239799126208578e-15,
+        "max_diattenuation": 3.4638958368306336e-14,
+        "rms_diattenuation": 1.0767021145616519e-14,
+        "mean_retardance_deg": 1.8297469033709878e-07,
+        "max_retardance_deg": 3.4150945850063755e-06,
+        "rms_retardance_deg": 6.564558652750153e-07,
+        "pauli_aberration_rel_rms": 5.651364179703252e-15
+      },
+      "vectorial_psf_summary": {
+        "x_linear": {
+          "vectorial_strehl": 0.8502236424180031,
+          "unfocused_vectorial_strehl": 0.8502236424180031,
+          "best_focus_shift_um": 0.0,
+          "effective_strehl_abs": 0.7945035007580087,
+          "pupil_throughput": 1.0000000000000002,
+          "longitudinal_ez_frac": 0.18381040395143644,
+          "peak_to_ideal_ratio": 0.7945035007580087,
+          "cross_pol_ey_frac": 0.008027592336469222,
+          "cross_pol_ey_peak_ratio": 0.002850498517057945
+        },
+        "rcp": {
+          "vectorial_strehl": 0.8195675985423307,
+          "unfocused_vectorial_strehl": 0.8195675985423307,
+          "best_focus_shift_um": 0.0,
+          "effective_strehl_abs": 0.7945035007580088,
+          "pupil_throughput": 1.0000000000000002,
+          "longitudinal_ez_frac": 0.1838104039514364,
+          "peak_to_ideal_ratio": 0.7945035007580088,
+          "rcp_to_lcp_vortex_frac": 0.01586196309955669,
+          "rcp_copol_peak_abs": 0.794503500758009
+        }
+      },
+      "tmm_mc": {},
+      "asbuilt_vectorial_mc": {}
+    },
+    "bare_fresnel": {
+      "display_label": "Uncoated Bare Fresnel",
+      "kind": "fresnel",
+      "layers_air_to_glass": [],
+      "tmm_metrics": {
+        "aoi_weighted_R_pct": 8.72025249500729,
+        "design_wl_aoi_R_pct": 8.720252495007292,
+        "normal_532_R_pct": 8.308294066587454,
+        "aoi_weighted_diattenuation": 0.028502713477114507,
+        "aoi_weighted_retardance_deg": 0.0,
+        "design_wl_max_retardance_deg": 0.0,
+        "total_thickness_nm": 0.0,
+        "n_layers": 0
+      },
+      "jones_pupil_summary": {
+        "mean_transmittance": 0.4717580529434689,
+        "min_transmittance": 0.4009052982693618,
+        "mean_diattenuation": 0.2010366770279456,
+        "max_diattenuation": 0.4914559725171459,
+        "rms_diattenuation": 0.24337815504127364,
+        "mean_retardance_deg": 8.251033967655649e-07,
+        "max_retardance_deg": 4.182619578303746e-06,
+        "rms_retardance_deg": 1.427440884314889e-06,
+        "pauli_aberration_rel_rms": 0.12104739583263235
+      },
+      "vectorial_psf_summary": {
+        "x_linear": {
+          "vectorial_strehl": 0.8218179861270533,
+          "unfocused_vectorial_strehl": 0.8218179861270533,
+          "best_focus_shift_um": 0.0,
+          "effective_strehl_abs": 0.3576994786918666,
+          "pupil_throughput": 0.47129023652047874,
+          "longitudinal_ez_frac": 0.22726511871881488,
+          "peak_to_ideal_ratio": 0.3576994786918666,
+          "cross_pol_ey_frac": 0.0002170592232222609,
+          "cross_pol_ey_peak_ratio": 8.600061728234306e-05
+        },
+        "rcp": {
+          "vectorial_strehl": 0.7894001136709933,
+          "unfocused_vectorial_strehl": 0.7894001136709933,
+          "best_focus_shift_um": 0.0,
+          "effective_strehl_abs": 0.35769947869186663,
+          "pupil_throughput": 0.47129023652047886,
+          "longitudinal_ez_frac": 0.22726511871881486,
+          "peak_to_ideal_ratio": 0.35769947869186663,
+          "rcp_to_lcp_vortex_frac": 0.0004322254382481068,
+          "rcp_copol_peak_abs": 0.3576994786918667
+        }
+      },
+      "tmm_mc": {},
+      "asbuilt_vectorial_mc": {}
+    },
+    "qwot_1layer_mgf2": {
+      "display_label": "1-Layer QWOT MgF2",
+      "kind": "thin_film",
+      "layers_air_to_glass": [
+        {
+          "material": "MgF2",
+          "n": 1.38,
+          "thickness_nm": 96.3768115942029
+        }
+      ],
+      "tmm_metrics": {
+        "aoi_weighted_R_pct": 0.9993649657102317,
+        "design_wl_aoi_R_pct": 0.38320377218208235,
+        "normal_532_R_pct": 0.06467395069314955,
+        "aoi_weighted_diattenuation": 0.00419724412307868,
+        "aoi_weighted_retardance_deg": 0.405447059413127,
+        "design_wl_max_retardance_deg": 2.901852257940017,
+        "total_thickness_nm": 96.3768115942029,
+        "n_layers": 1
+      },
+      "jones_pupil_summary": {
+        "mean_transmittance": 0.9781012800356862,
+        "min_transmittance": 0.9254878351073106,
+        "mean_diattenuation": 0.07009349455902694,
+        "max_diattenuation": 0.24904545408368348,
+        "rms_diattenuation": 0.09458797775470944,
+        "mean_retardance_deg": 2.0678912199626915,
+        "max_retardance_deg": 7.830711579601858,
+        "rms_retardance_deg": 2.961297513977675,
+        "pauli_aberration_rel_rms": 0.053291661709663055
+      },
+      "vectorial_psf_summary": {
+        "x_linear": {
+          "vectorial_strehl": 0.8394119399385298,
+          "unfocused_vectorial_strehl": 0.7004888374295711,
+          "best_focus_shift_um": -0.3,
+          "effective_strehl_abs": 0.7649579407261149,
+          "pupil_throughput": 0.9777538334211988,
+          "longitudinal_ez_frac": 0.20087378672808892,
+          "peak_to_ideal_ratio": 0.7649579407261149,
+          "cross_pol_ey_frac": 0.004041194778857377,
+          "cross_pol_ey_peak_ratio": 0.0015130676624902997
+        },
+        "rcp": {
+          "vectorial_strehl": 0.8088745615581856,
+          "unfocused_vectorial_strehl": 0.6750054106851755,
+          "best_focus_shift_um": -0.3,
+          "effective_strehl_abs": 0.7649579407261151,
+          "pupil_throughput": 0.9777538334211989,
+          "longitudinal_ez_frac": 0.20087378672808887,
+          "peak_to_ideal_ratio": 0.7649579407261151,
+          "rcp_to_lcp_vortex_frac": 0.008014081652284438,
+          "rcp_copol_peak_abs": 0.7649579407261151
+        }
+      },
+      "tmm_mc": {
+        "1": {
+          "sigma_nm": 1.0,
+          "n_trials": 250,
+          "R_pct_mean": 1.0018286650229786,
+          "R_pct_std": 0.013072945859674083,
+          "R_pct_p95": 1.0253419898155933,
+          "diatt_mean": 0.004207830074807199,
+          "diatt_p95": 0.004386762729187924,
+          "ret_deg_mean": 0.4059127297003473,
+          "ret_deg_p95": 0.4157035455285359,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "2": {
+          "sigma_nm": 2.0,
+          "n_trials": 250,
+          "R_pct_mean": 1.0078826143743376,
+          "R_pct_std": 0.028290451895527934,
+          "R_pct_p95": 1.0613448654820052,
+          "diatt_mean": 0.004228423282205464,
+          "diatt_p95": 0.004603907011989304,
+          "ret_deg_mean": 0.4069529566964831,
+          "ret_deg_p95": 0.4272861927280019,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "4": {
+          "sigma_nm": 4.0,
+          "n_trials": 250,
+          "R_pct_mean": 1.03065934739012,
+          "R_pct_std": 0.06992330249807764,
+          "R_pct_p95": 1.1634438093632866,
+          "diatt_mean": 0.004299323930606219,
+          "diatt_p95": 0.00511977424407822,
+          "ret_deg_mean": 0.41052292412917235,
+          "ret_deg_p95": 0.45484200968603317,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        }
+      },
+      "asbuilt_vectorial_mc": {
+        "sigma_nm": 3.0,
+        "n_trials": 40,
+        "rcp_vstrehl_mean": 0.8089614042625894,
+        "rcp_vstrehl_p05": 0.8079907863086767,
+        "rcp_eff_strehl_mean": 0.764232700143342,
+        "rcp_eff_strehl_p05": 0.7568063511408115,
+        "pupil_ret_rms_mean_deg": 2.9307701585012764,
+        "pupil_ret_rms_p95_deg": 3.6655794748755106,
+        "pupil_diatt_rms_mean": 0.09476809836473371,
+        "vortex_leak_mean_pct": 0.8011361190394602,
+        "vortex_leak_p95_pct": 0.8229974688906038,
+        "yield_eff_strehl_ge_075": 100.0,
+        "pupil_ret_rms_samples_deg": [
+          4.040736948990277,
+          3.1435636849119803,
+          3.0271327009076323,
+          3.3565721522751097,
+          2.884005378722411,
+          2.8902956082737137,
+          2.8426358537318817,
+          3.7612918006521165,
+          3.2956203112582703,
+          2.7234380818455004,
+          2.9638332283482978,
+          3.0027200925214643,
+          3.2877791904730085,
+          2.167081064167871,
+          2.1501470684718513,
+          2.651141494229337,
+          2.6759896763901603,
+          2.504931897547729,
+          2.576128839325161,
+          3.0415758624597182,
+          2.386443495123295,
+          3.5005331542973677,
+          2.7475680861594047,
+          3.5443167891740948,
+          2.390653364463386,
+          2.9064964342012325,
+          2.5003805518669115,
+          2.8909108663644347,
+          3.32337845959033,
+          3.6605419840451634,
+          1.9259553295288923,
+          3.4465581258234197,
+          3.537442361576095,
+          2.190565703458472,
+          2.119896968477232,
+          3.350250348265144,
+          3.040884304027689,
+          3.2727217139544886,
+          2.715828915275867,
+          2.7928584488746404
+        ]
+      }
+    },
+    "vcoat_2layer": {
+      "display_label": "2-Layer Normal V-Coat (MgF2/TiO2)",
+      "kind": "thin_film",
+      "layers_air_to_glass": [
+        {
+          "material": "MgF2",
+          "n": 1.38,
+          "thickness_nm": 85.15078653867906
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 104.90419246518825
+        }
+      ],
+      "tmm_metrics": {
+        "aoi_weighted_R_pct": 2.186625673598879,
+        "design_wl_aoi_R_pct": 0.28586327553563873,
+        "normal_532_R_pct": 3.789798306010842e-15,
+        "aoi_weighted_diattenuation": 0.0038478874663302933,
+        "aoi_weighted_retardance_deg": 0.9495237220256095,
+        "design_wl_max_retardance_deg": 5.155283330659666,
+        "total_thickness_nm": 190.0549790038673,
+        "n_layers": 2
+      },
+      "jones_pupil_summary": {
+        "mean_transmittance": 0.9837293573418081,
+        "min_transmittance": 0.9228910618844373,
+        "mean_diattenuation": 0.05295867014298633,
+        "max_diattenuation": 0.18881919327031962,
+        "rms_diattenuation": 0.07104064277435837,
+        "mean_retardance_deg": 4.6448135364753345,
+        "max_retardance_deg": 14.993373932994706,
+        "rms_retardance_deg": 6.145258726860475,
+        "pauli_aberration_rel_rms": 0.06337113078325622
+      },
+      "vectorial_psf_summary": {
+        "x_linear": {
+          "vectorial_strehl": 0.8411533497962739,
+          "unfocused_vectorial_strehl": 0.55104672762959,
+          "best_focus_shift_um": -0.39999999999999997,
+          "effective_strehl_abs": 0.771326057613524,
+          "pupil_throughput": 0.983328402933528,
+          "longitudinal_ez_frac": 0.19614628428151099,
+          "peak_to_ideal_ratio": 0.771326057613524,
+          "cross_pol_ey_frac": 0.0056104714343267244,
+          "cross_pol_ey_peak_ratio": 0.002037990939952939
+        },
+        "rcp": {
+          "vectorial_strehl": 0.8110369011155444,
+          "unfocused_vectorial_strehl": 0.5313171854511511,
+          "best_focus_shift_um": -0.39999999999999997,
+          "effective_strehl_abs": 0.7713260576135244,
+          "pupil_throughput": 0.9833284029335282,
+          "longitudinal_ez_frac": 0.196146284281511,
+          "peak_to_ideal_ratio": 0.7713260576135244,
+          "rcp_to_lcp_vortex_frac": 0.01110591300780807,
+          "rcp_copol_peak_abs": 0.7713260576135242
+        }
+      },
+      "tmm_mc": {
+        "1": {
+          "sigma_nm": 1.0,
+          "n_trials": 250,
+          "R_pct_mean": 2.1969667380187605,
+          "R_pct_std": 0.09213003090087929,
+          "R_pct_p95": 2.353181765340982,
+          "diatt_mean": 0.003882698384819052,
+          "diatt_p95": 0.004302159988325063,
+          "ret_deg_mean": 0.9505780879696532,
+          "ret_deg_p95": 0.9871689302050983,
+          "yield_R_lt_2pct": 0.8,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "2": {
+          "sigma_nm": 2.0,
+          "n_trials": 250,
+          "R_pct_mean": 2.221666131560621,
+          "R_pct_std": 0.18518744501094173,
+          "R_pct_p95": 2.538156129741722,
+          "diatt_mean": 0.0039585637242861285,
+          "diatt_p95": 0.004850259999710566,
+          "ret_deg_mean": 0.9519627707567555,
+          "ret_deg_p95": 1.0257397605112075,
+          "yield_R_lt_2pct": 12.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "4": {
+          "sigma_nm": 4.0,
+          "n_trials": 250,
+          "R_pct_mean": 2.313279915735729,
+          "R_pct_std": 0.38087101722282446,
+          "R_pct_p95": 2.9769445940482613,
+          "diatt_mean": 0.0042018394905266295,
+          "diatt_p95": 0.006187556208549873,
+          "ret_deg_mean": 0.955735753041741,
+          "ret_deg_p95": 1.1035797407584735,
+          "yield_R_lt_2pct": 20.0,
+          "yield_ret_lt_5deg": 100.0
+        }
+      },
+      "asbuilt_vectorial_mc": {
+        "sigma_nm": 3.0,
+        "n_trials": 40,
+        "rcp_vstrehl_mean": 0.8109761154513823,
+        "rcp_vstrehl_p05": 0.8090728225987505,
+        "rcp_eff_strehl_mean": 0.7669649707350883,
+        "rcp_eff_strehl_p05": 0.7552591190677712,
+        "pupil_ret_rms_mean_deg": 6.160800005017807,
+        "pupil_ret_rms_p95_deg": 7.458504760728928,
+        "pupil_diatt_rms_mean": 0.07078931739562468,
+        "vortex_leak_mean_pct": 1.1182293446386544,
+        "vortex_leak_p95_pct": 1.2318436813873423,
+        "yield_eff_strehl_ge_075": 97.5,
+        "pupil_ret_rms_samples_deg": [
+          7.925075514016347,
+          6.634503251457539,
+          5.969423865737963,
+          6.779099890443431,
+          6.390706853761658,
+          6.186216570413694,
+          5.900444388912983,
+          4.7612344895720815,
+          5.378231565603043,
+          5.6533281806626,
+          5.762171831594352,
+          6.388148345128546,
+          5.275542956095252,
+          5.421907938606827,
+          7.457401896334668,
+          4.966843855691827,
+          6.221115814234613,
+          5.205938325909699,
+          6.567699131840361,
+          5.650161829303639,
+          6.758773981085894,
+          4.827547747496987,
+          5.3295115485930555,
+          6.11140333079898,
+          6.5971116919067105,
+          5.587730843657186,
+          5.646833424456125,
+          6.5438804981247145,
+          6.160172976430224,
+          7.479459184219881,
+          6.903834439244387,
+          7.007393465751633,
+          5.655412175953363,
+          6.93860859058968,
+          6.831039307650083,
+          7.095369361256416,
+          5.885125410228347,
+          6.265655882986876,
+          7.137383022079985,
+          5.174556822880609
+        ]
+      }
+    },
+    "broadband_ar_8layer": {
+      "display_label": "8-Layer Broadband AR (R-Only)",
+      "kind": "thin_film",
+      "layers_air_to_glass": [
+        {
+          "material": "MgF2",
+          "n": 1.38,
+          "thickness_nm": 99.69723292993967
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 121.30177146673782
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 48.962320406892005
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 23.939515065554595
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 43.05980023253447
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 131.670495658779
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 22.58360160326321
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 14.862775403031254
+        }
+      ],
+      "tmm_metrics": {
+        "aoi_weighted_R_pct": 0.4261377987345192,
+        "design_wl_aoi_R_pct": 0.2229363678133061,
+        "normal_532_R_pct": 0.10592891001463561,
+        "aoi_weighted_diattenuation": 0.001058026651653636,
+        "aoi_weighted_retardance_deg": 1.7444111449628434,
+        "design_wl_max_retardance_deg": 4.178842929313032,
+        "total_thickness_nm": 506.077512766732,
+        "n_layers": 8
+      },
+      "jones_pupil_summary": {
+        "mean_transmittance": 0.9881449159734736,
+        "min_transmittance": 0.9486031060268415,
+        "mean_diattenuation": 0.05810080848254399,
+        "max_diattenuation": 0.2117052925980032,
+        "rms_diattenuation": 0.07893486820195657,
+        "mean_retardance_deg": 12.123222128257618,
+        "max_retardance_deg": 21.74667702170687,
+        "rms_retardance_deg": 13.697376476361294,
+        "pauli_aberration_rel_rms": 0.12555541855331476
+      },
+      "vectorial_psf_summary": {
+        "x_linear": {
+          "vectorial_strehl": 0.8322783760311903,
+          "unfocused_vectorial_strehl": 0.06502268058559685,
+          "best_focus_shift_um": -1.05,
+          "effective_strehl_abs": 0.7652632998485779,
+          "pupil_throughput": 0.9878849967506168,
+          "longitudinal_ez_frac": 0.1986620702039921,
+          "peak_to_ideal_ratio": 0.7652632998485779,
+          "cross_pol_ey_frac": 0.00930367936286848,
+          "cross_pol_ey_peak_ratio": 0.0035630440438297667
+        },
+        "rcp": {
+          "vectorial_strehl": 0.8045368461519751,
+          "unfocused_vectorial_strehl": 0.06063089949845005,
+          "best_focus_shift_um": -1.05,
+          "effective_strehl_abs": 0.7652632998485782,
+          "pupil_throughput": 0.987884996750617,
+          "longitudinal_ez_frac": 0.19866207020399204,
+          "peak_to_ideal_ratio": 0.7652632998485782,
+          "rcp_to_lcp_vortex_frac": 0.018462984700364594,
+          "rcp_copol_peak_abs": 0.7652632998485777
+        }
+      },
+      "tmm_mc": {
+        "1": {
+          "sigma_nm": 1.0,
+          "n_trials": 250,
+          "R_pct_mean": 0.48807160084172646,
+          "R_pct_std": 0.05001508289919564,
+          "R_pct_p95": 0.5961118791351514,
+          "diatt_mean": 0.0011674141247778643,
+          "diatt_p95": 0.0016200604966639773,
+          "ret_deg_mean": 1.7439628294830976,
+          "ret_deg_p95": 1.845495313737243,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "2": {
+          "sigma_nm": 2.0,
+          "n_trials": 250,
+          "R_pct_mean": 0.6710589322212784,
+          "R_pct_std": 0.1950570868596182,
+          "R_pct_p95": 1.0737564825170782,
+          "diatt_mean": 0.0014700028713678574,
+          "diatt_p95": 0.002234385772430898,
+          "ret_deg_mean": 1.7453799379620747,
+          "ret_deg_p95": 1.9507970672575077,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "4": {
+          "sigma_nm": 4.0,
+          "n_trials": 250,
+          "R_pct_mean": 1.3718461173449419,
+          "R_pct_std": 0.7303506356851216,
+          "R_pct_p95": 2.828090181278051,
+          "diatt_mean": 0.002466595172058497,
+          "diatt_p95": 0.004254242345190597,
+          "ret_deg_mean": 1.752026347542906,
+          "ret_deg_p95": 2.1595238499692178,
+          "yield_R_lt_2pct": 82.0,
+          "yield_ret_lt_5deg": 100.0
+        }
+      },
+      "asbuilt_vectorial_mc": {
+        "sigma_nm": 3.0,
+        "n_trials": 40,
+        "rcp_vstrehl_mean": 0.8036597712661727,
+        "rcp_vstrehl_p05": 0.8020912394423656,
+        "rcp_eff_strehl_mean": 0.7439295201810984,
+        "rcp_eff_strehl_p05": 0.7155514408908201,
+        "pupil_ret_rms_mean_deg": 13.579257054767918,
+        "pupil_ret_rms_p95_deg": 16.014481661680588,
+        "pupil_diatt_rms_mean": 0.08464279029785896,
+        "vortex_leak_mean_pct": 1.8046372955846084,
+        "vortex_leak_p95_pct": 2.285164685794466,
+        "yield_eff_strehl_ge_075": 42.5,
+        "pupil_ret_rms_samples_deg": [
+          11.454076162734026,
+          14.205151026244447,
+          14.238802002702968,
+          15.636774214062543,
+          12.479271734427716,
+          14.960581083075231,
+          13.082792759808761,
+          12.062056471410477,
+          13.331517440888911,
+          13.88654699352095,
+          15.115462128837414,
+          15.359066522813315,
+          11.725097092392653,
+          12.886464447373362,
+          12.178990868078445,
+          11.273485243580792,
+          14.129601236450785,
+          15.645126503923882,
+          16.58025610617659,
+          13.577325987066073,
+          12.997305580976265,
+          16.010782484016836,
+          11.090652064539597,
+          16.084766037291885,
+          12.8342314622696,
+          10.186878539510321,
+          11.551461612049158,
+          12.155293569060927,
+          12.718078201470332,
+          15.231311992716869,
+          11.413752294330266,
+          15.706871251873267,
+          14.71816843899889,
+          12.126811585695219,
+          13.566332495324062,
+          11.58595956105794,
+          14.628462079335469,
+          14.547482109387724,
+          14.420546894954107,
+          15.786687910288705
+        ]
+      }
+    },
+    "polar_codesign_8layer": {
+      "display_label": "8-Layer Polarization Co-Design (R+D+\u03b4)",
+      "kind": "thin_film",
+      "layers_air_to_glass": [
+        {
+          "material": "MgF2",
+          "n": 1.38,
+          "thickness_nm": 98.39282867292155
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 14.417400605840584
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 14.389990319789545
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 26.101659602930802
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 14.283184674162671
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 41.91986966439205
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 19.75783408698763
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 15.004760971065704
+        }
+      ],
+      "tmm_metrics": {
+        "aoi_weighted_R_pct": 0.533676400758056,
+        "design_wl_aoi_R_pct": 0.4357163634822829,
+        "normal_532_R_pct": 0.20341540163452304,
+        "aoi_weighted_diattenuation": 0.0019123156073431171,
+        "aoi_weighted_retardance_deg": 0.942482412874538,
+        "design_wl_max_retardance_deg": 2.449055996415452,
+        "total_thickness_nm": 244.26752859809054,
+        "n_layers": 8
+      },
+      "jones_pupil_summary": {
+        "mean_transmittance": 0.9730626833443792,
+        "min_transmittance": 0.9340350271814171,
+        "mean_diattenuation": 0.07176014335133378,
+        "max_diattenuation": 0.239604730530463,
+        "rms_diattenuation": 0.0945521553145362,
+        "mean_retardance_deg": 7.268286826551348,
+        "max_retardance_deg": 12.747861884058057,
+        "rms_retardance_deg": 8.214310923850999,
+        "pauli_aberration_rel_rms": 0.08541479092479565
+      },
+      "vectorial_psf_summary": {
+        "x_linear": {
+          "vectorial_strehl": 0.8367643709977721,
+          "unfocused_vectorial_strehl": 0.3857756987169194,
+          "best_focus_shift_um": -0.55,
+          "effective_strehl_abs": 0.7582410426522874,
+          "pupil_throughput": 0.9728056267728625,
+          "longitudinal_ez_frac": 0.20176385027670665,
+          "peak_to_ideal_ratio": 0.7582410426522874,
+          "cross_pol_ey_frac": 0.00555833937076686,
+          "cross_pol_ey_peak_ratio": 0.0021053513638857584
+        },
+        "rcp": {
+          "vectorial_strehl": 0.8070672241391741,
+          "unfocused_vectorial_strehl": 0.3720843442850693,
+          "best_focus_shift_um": -0.55,
+          "effective_strehl_abs": 0.7582410426522875,
+          "pupil_throughput": 0.9728056267728626,
+          "longitudinal_ez_frac": 0.20176385027670668,
+          "peak_to_ideal_ratio": 0.7582410426522875,
+          "rcp_to_lcp_vortex_frac": 0.011028822592171996,
+          "rcp_copol_peak_abs": 0.7582410426522874
+        }
+      },
+      "tmm_mc": {
+        "1": {
+          "sigma_nm": 1.0,
+          "n_trials": 250,
+          "R_pct_mean": 0.5633447663530091,
+          "R_pct_std": 0.03163958785218453,
+          "R_pct_p95": 0.6227644884803736,
+          "diatt_mean": 0.0019765964128906147,
+          "diatt_p95": 0.002389984477495829,
+          "ret_deg_mean": 0.9452550767604069,
+          "ret_deg_p95": 1.0037050692721785,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "2": {
+          "sigma_nm": 2.0,
+          "n_trials": 250,
+          "R_pct_mean": 0.6535105629392146,
+          "R_pct_std": 0.10886433156525117,
+          "R_pct_p95": 0.8571656229606496,
+          "diatt_mean": 0.0021752421550229953,
+          "diatt_p95": 0.003043325014072065,
+          "ret_deg_mean": 0.9506056282605823,
+          "ret_deg_p95": 1.070566119982435,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "4": {
+          "sigma_nm": 4.0,
+          "n_trials": 250,
+          "R_pct_mean": 1.0136544718971983,
+          "R_pct_std": 0.40474314142714496,
+          "R_pct_p95": 1.7349798010601591,
+          "diatt_mean": 0.0028833308412345507,
+          "diatt_p95": 0.004653791873410299,
+          "ret_deg_mean": 0.9689228136518944,
+          "ret_deg_p95": 1.2147024646425684,
+          "yield_R_lt_2pct": 96.39999999999999,
+          "yield_ret_lt_5deg": 100.0
+        }
+      },
+      "asbuilt_vectorial_mc": {
+        "sigma_nm": 3.0,
+        "n_trials": 40,
+        "rcp_vstrehl_mean": 0.8061014434372116,
+        "rcp_vstrehl_p05": 0.8021710968836049,
+        "rcp_eff_strehl_mean": 0.7425663785384082,
+        "rcp_eff_strehl_p05": 0.7032482321245307,
+        "pupil_ret_rms_mean_deg": 8.239442577990985,
+        "pupil_ret_rms_p95_deg": 10.247260858917912,
+        "pupil_diatt_rms_mean": 0.0984376218524033,
+        "vortex_leak_mean_pct": 1.0889199251674693,
+        "vortex_leak_p95_pct": 1.242236256210585,
+        "yield_eff_strehl_ge_075": 50.0,
+        "pupil_ret_rms_samples_deg": [
+          7.803349895585372,
+          8.649385738658852,
+          9.598267733578494,
+          10.263198396362387,
+          8.92347011410854,
+          10.135945093377924,
+          7.0318127117813845,
+          6.341240473699037,
+          7.6696194262837425,
+          8.086825404937333,
+          8.575093702090005,
+          7.662795387470024,
+          9.072236705733994,
+          6.258253272874131,
+          6.878318884059486,
+          7.632783669062046,
+          7.871368406526866,
+          9.494583408561791,
+          11.567885680054058,
+          8.826044450109327,
+          8.577337541071893,
+          10.246422041157675,
+          7.974460448454537,
+          7.240297768357475,
+          9.040060049498237,
+          6.885118910662351,
+          8.101242573428436,
+          7.517958969506553,
+          8.071407056970138,
+          8.056904025456836,
+          9.822113169458738,
+          7.8693609292678,
+          8.037457218475973,
+          6.87697121960355,
+          9.948439835339666,
+          7.242237906372188,
+          6.748911197085605,
+          9.304391414045805,
+          7.122846920666941,
+          6.551285369844226
+        ]
+      }
+    },
+    "polar_robust_8layer": {
+      "display_label": "8-Layer Robust Polar Co-Design (R+D+\u03b4+MC)",
+      "kind": "thin_film",
+      "layers_air_to_glass": [
+        {
+          "material": "MgF2",
+          "n": 1.38,
+          "thickness_nm": 98.54265863609552
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 14.85704758420854
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 15.521898836629857
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 21.66468697178295
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 14.599769033464597
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 30.205551510118283
+        },
+        {
+          "material": "SiO2",
+          "n": 1.46,
+          "thickness_nm": 16.038014620330955
+        },
+        {
+          "material": "TiO2",
+          "n": 2.35,
+          "thickness_nm": 14.942116481245124
+        }
+      ],
+      "tmm_metrics": {
+        "aoi_weighted_R_pct": 0.6237439307354481,
+        "design_wl_aoi_R_pct": 0.4418894102037741,
+        "normal_532_R_pct": 0.26237058875740926,
+        "aoi_weighted_diattenuation": 0.0020234858027127147,
+        "aoi_weighted_retardance_deg": 0.8745540057429284,
+        "design_wl_max_retardance_deg": 2.3375991421484335,
+        "total_thickness_nm": 226.37174367387584,
+        "n_layers": 8
+      },
+      "jones_pupil_summary": {
+        "mean_transmittance": 0.9720548164988618,
+        "min_transmittance": 0.933952408561164,
+        "mean_diattenuation": 0.07016120711466492,
+        "max_diattenuation": 0.22823424914357285,
+        "rms_diattenuation": 0.09149485270852331,
+        "mean_retardance_deg": 6.890898425781137,
+        "max_retardance_deg": 12.079336209551489,
+        "rms_retardance_deg": 7.799177027888696,
+        "pauli_aberration_rel_rms": 0.08164214415832848
+      },
+      "vectorial_psf_summary": {
+        "x_linear": {
+          "vectorial_strehl": 0.8362707119322349,
+          "unfocused_vectorial_strehl": 0.42101516242359827,
+          "best_focus_shift_um": -0.55,
+          "effective_strehl_abs": 0.7571860360209076,
+          "pupil_throughput": 0.9718043974638408,
+          "longitudinal_ez_frac": 0.20147061803191485,
+          "peak_to_ideal_ratio": 0.7571860360209076,
+          "cross_pol_ey_frac": 0.005488478558261064,
+          "cross_pol_ey_peak_ratio": 0.0020759548847820563
+        },
+        "rcp": {
+          "vectorial_strehl": 0.8064854398851579,
+          "unfocused_vectorial_strehl": 0.40601995695985954,
+          "best_focus_shift_um": -0.55,
+          "effective_strehl_abs": 0.7571860360209078,
+          "pupil_throughput": 0.9718043974638411,
+          "longitudinal_ez_frac": 0.20147061803191488,
+          "peak_to_ideal_ratio": 0.7571860360209078,
+          "rcp_to_lcp_vortex_frac": 0.010886899132399234,
+          "rcp_copol_peak_abs": 0.7571860360209076
+        }
+      },
+      "tmm_mc": {
+        "1": {
+          "sigma_nm": 1.0,
+          "n_trials": 250,
+          "R_pct_mean": 0.6515887685641026,
+          "R_pct_std": 0.03318005033631089,
+          "R_pct_p95": 0.7144586851281904,
+          "diatt_mean": 0.002080837154031999,
+          "diatt_p95": 0.002489024386673744,
+          "ret_deg_mean": 0.876848627440466,
+          "ret_deg_p95": 0.9226707659644322,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "2": {
+          "sigma_nm": 2.0,
+          "n_trials": 250,
+          "R_pct_mean": 0.7373627884150834,
+          "R_pct_std": 0.10422850558469053,
+          "R_pct_p95": 0.9349763245660453,
+          "diatt_mean": 0.0022674634537244776,
+          "diatt_p95": 0.003145966423703462,
+          "ret_deg_mean": 0.881857939911867,
+          "ret_deg_p95": 0.9749401609002445,
+          "yield_R_lt_2pct": 100.0,
+          "yield_ret_lt_5deg": 100.0
+        },
+        "4": {
+          "sigma_nm": 4.0,
+          "n_trials": 250,
+          "R_pct_mean": 1.079009556373902,
+          "R_pct_std": 0.37369136081435667,
+          "R_pct_p95": 1.797041149799269,
+          "diatt_mean": 0.002957362423326206,
+          "diatt_p95": 0.004726263645657137,
+          "ret_deg_mean": 0.8988050015008293,
+          "ret_deg_p95": 1.0889418236853399,
+          "yield_R_lt_2pct": 96.39999999999999,
+          "yield_ret_lt_5deg": 100.0
+        }
+      },
+      "asbuilt_vectorial_mc": {
+        "sigma_nm": 3.0,
+        "n_trials": 40,
+        "rcp_vstrehl_mean": 0.8065361187831719,
+        "rcp_vstrehl_p05": 0.802556576863521,
+        "rcp_eff_strehl_mean": 0.74526902666215,
+        "rcp_eff_strehl_p05": 0.7071662230700732,
+        "pupil_ret_rms_mean_deg": 7.758873066916126,
+        "pupil_ret_rms_p95_deg": 9.462543765336262,
+        "pupil_diatt_rms_mean": 0.09454432036056193,
+        "vortex_leak_mean_pct": 1.0737628869392288,
+        "vortex_leak_p95_pct": 1.2220287860458041,
+        "yield_eff_strehl_ge_075": 47.5,
+        "pupil_ret_rms_samples_deg": [
+          6.614162383665172,
+          7.756665580511162,
+          8.647132857346786,
+          8.869942367037261,
+          8.24725827720312,
+          9.00222528240134,
+          7.822396683076911,
+          6.360656343826574,
+          6.808112270403807,
+          7.4648487500717104,
+          8.577996090579456,
+          7.759297702891194,
+          8.72984783663906,
+          5.730753012979203,
+          6.47490371640314,
+          7.098553458308568,
+          7.770680220983709,
+          9.458420872287732,
+          10.730763525542866,
+          7.603838584017812,
+          7.811821593628194,
+          9.2228819448472,
+          7.802173976341143,
+          7.21059572160002,
+          8.090248320069403,
+          6.578570163834431,
+          7.343781608774076,
+          7.027892880121999,
+          8.084153384720086,
+          7.250430809698126,
+          9.540878733258323,
+          7.504304135405491,
+          7.995741949825768,
+          6.562961637354587,
+          9.26128545356459,
+          7.1330363854634165,
+          6.368905104811031,
+          8.795853523173491,
+          7.295067143042095,
+          5.945882390934945
+        ]
+      }
+    }
+  }
+}
