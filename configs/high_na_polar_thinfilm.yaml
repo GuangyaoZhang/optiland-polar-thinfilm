@@ -1,0 +1,41 @@
+seed: 42
+
+lens:
+  name: "High-NA 0.75 N-LASF44 4-Element Diffraction-Limited Objective"
+  glass: "N-LASF44"
+  design_wavelength_um: 0.532
+  epd_mm: 15.0
+  target_efl_mm: 10.0
+
+coating:
+  # Full VIS-NIR broadband coating band (400-720 nm) + primary 532 nm high-NA evaluation
+  wavelengths_nm: [400.0, 420.0, 440.0, 460.0, 480.0, 500.0, 520.0, 532.0, 550.0, 575.0, 600.0, 625.0, 650.0, 675.0, 700.0, 720.0]
+  aoi_bins_deg: [0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0]
+  n_mgf2: 1.38
+  n_sio2: 1.46
+  n_tio2: 2.35
+  min_layer_nm: 14.0
+  max_layer_nm: 220.0
+
+optimization:
+  n_restarts: 10
+  steps_per_restart: 280
+  lr: 0.14
+  # Co-design loss weights: w_R * R + w_D * D^2 + w_delta * delta_rad^2
+  polar_w_r: 1.0
+  polar_w_d: 2.0
+  polar_w_delta: 5.0
+  # Robust stochastic deposition perturbation during optimization (nm)
+  robust_sigma_nm: 3.5
+  robust_mc_samples: 10
+
+analysis:
+  jones_grid_size: 49
+  psf_num_rays: 65
+  psf_grid_size: 256
+
+tolerancing:
+  mc_trials: 250
+  sigma_levels_nm: [1.0, 2.0, 4.0]
+  vectorial_mc_trials: 40
+  vectorial_sigma_nm: 3.0

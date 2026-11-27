@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optiland-polar-thinfilm"
+version = "0.1.0"
+description = "Co-design of multilayer optical thin-film coatings, Jones pupil polarization aberrations, and vectorial diffraction PSF in high-NA Optiland systems."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Guangyao Zhang"}]
+dependencies = [
+    "optiland",
+    "torch",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "pyyaml",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
