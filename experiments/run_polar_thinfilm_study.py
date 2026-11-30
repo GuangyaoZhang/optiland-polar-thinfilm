@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import time
@@ -27,11 +28,45 @@ from polar_thinfilm.tolerance_mc import run_asbuilt_vectorial_mc, run_tmm_thickn
 from polar_thinfilm.vectorial_psf import analyze_vectorial_psf, compute_scalar_reference
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run high-NA polarization aberration & multilayer thin-film co-design benchmark."
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="Path to YAML configuration (default: configs/high_na_polar_thinfilm.yaml).",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Directory for JSON/CSV summaries and figures (default: results/).",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Optional random seed override.",
+    )
+    parser.add_argument(
+        "--skip-plots",
+        action="store_true",
+        help="Skip figure generation after saving JSON/CSV summaries.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
     t0 = time.perf_counter()
     root = Path(__file__).resolve().parents[1]
-    cfg = yaml.safe_load((root / "configs" / "high_na_polar_thinfilm.yaml").read_text())
-    results_dir = root / "results"
+    cfg_path = args.config if args.config is not None else (root / "configs" / "high_na_polar_thinfilm.yaml")
+    cfg = yaml.safe_load(cfg_path.read_text())
+    if args.seed is not None:
+        cfg["seed"] = int(args.seed)
+    results_dir = args.output_dir if args.output_dir is not None else (root / "results")
     fig_dir = results_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
@@ -284,17 +319,18 @@ def main() -> None:
     (results_dir / "polar_thinfilm_summary.json").write_text(json.dumps(full_json, indent=2))
 
     # Generate all 4 publication-grade figures
-    print("[5/5] Generating all 4 publication figures...", flush=True)
-    plot_lens_and_coating_physics(
-        designs,
-        aoi_profile,
-        n_substrate=n_sub,
-        design_wl_nm=design_wl_nm,
-        out_path=fig_dir / "fig1_lens_and_coating_physics.png",
-    )
-    plot_jones_pupil_aberrations(jones_results, fig_dir / "fig2_jones_pupil_aberrations.png")
-    plot_vectorial_psf_and_strehl(psf_results, fig_dir / "fig3_vectorial_psf_and_strehl.png")
-    plot_tolerance_robustness(tmm_mc_all, asbuilt_vec_mc_all, fig_dir / "fig4_tolerance_robustness.png")
+    if not args.skip_plots:
+        print("[5/5] Generating all 4 publication figures...", flush=True)
+        plot_lens_and_coating_physics(
+            designs,
+            aoi_profile,
+            n_substrate=n_sub,
+            design_wl_nm=design_wl_nm,
+            out_path=fig_dir / "fig1_lens_and_coating_physics.png",
+        )
+        plot_jones_pupil_aberrations(jones_results, fig_dir / "fig2_jones_pupil_aberrations.png")
+        plot_vectorial_psf_and_strehl(psf_results, fig_dir / "fig3_vectorial_psf_and_strehl.png")
+        plot_tolerance_robustness(tmm_mc_all, asbuilt_vec_mc_all, fig_dir / "fig4_tolerance_robustness.png")
 
     print(f"[Done] High-NA Polar Thin-Film Co-Design completed in {(time.perf_counter() - t0) / 60.0:.2f} min.", flush=True)
 
