@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `optiland-polar-thinfilm` will be documented in this file.
+All notable changes to `polcoat` will be documented in this file.
 
 ## [0.2.0] - 2026-11-30
 

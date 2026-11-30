@@ -1,8 +1,8 @@
-# optiland-polar-thinfilm
+# polcoat
 
 **Co-Design of Multilayer Optical Thin-Film Coatings, Chipman Jones Pupil Polarization Aberrations, and 3D Vectorial Diffraction PSF in High-NA Optiland Systems**
 
-[![CI](https://github.com/GuangyaoZhang/optiland-polar-thinfilm/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/optiland-polar-thinfilm/actions/workflows/ci.yml)
+[![CI](https://github.com/GuangyaoZhang/polcoat/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/polcoat/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![Optiland](https://img.shields.io/badge/Optiland-Thin%20Film%20%26%20Vectorial%20PSF-0b7285.svg)](https://github.com/HarrisonOptical/optiland)
@@ -12,7 +12,7 @@
 
 In high-numerical-aperture (**high-NA**) microscopy, wafer inspection, and microlithography objectives ($\text{NA} \ge 0.70$), steep oblique angles of incidence ($\theta \in [0^\circ, 62^\circ]$) across multiple high-index air–glass interfaces create strong **polarization aberrations**—even when geometric wavefront error is negligible (`Scalar Strehl > 0.99`). Standard thin-film design optimizes **reflectance $R(\lambda, \theta)$ alone**, ignoring the complex $s$–$p$ transmission phase retardance $\delta_{sp}(\lambda, \theta)$, exit-pupil diattenuation $D(P_x, P_y)$, coating-induced paraxial focus shift, and layer-thickness deposition tolerances.
 
-**`optiland-polar-thinfilm`** couples [Optiland](https://github.com/HarrisonOptical/optiland)'s native **Abelès Transfer Matrix Method (`_tmm_coh`)**, **3D Polarization Ray Tracing (`ThinFilmCoating` & `JonesPupil`)**, and **Vectorial Diffraction PSF (`VectorialFFTPSF`)** into a fully differentiable PyTorch co-design and tolerancing framework evaluated on a diffraction-limited **NA = 0.75, 4-element N-LASF44 ($n = 1.810$) dry objective (`Scalar Strehl = 0.9945` at 532 nm)**:
+**`polcoat`** couples [Optiland](https://github.com/HarrisonOptical/optiland)'s native **Abelès Transfer Matrix Method (`_tmm_coh`)**, **3D Polarization Ray Tracing (`ThinFilmCoating` & `JonesPupil`)**, and **Vectorial Diffraction PSF (`VectorialFFTPSF`)** into a fully differentiable PyTorch co-design and tolerancing framework evaluated on a diffraction-limited **NA = 0.75, 4-element N-LASF44 ($n = 1.810$) dry objective (`Scalar Strehl = 0.9945` at 532 nm)**:
 
 1. **Exact Air-Equivalent AOI Coupling via Helmholtz Reciprocity**: Extracts the empirical ray angle-of-incidence density across all 8 air–glass and glass–air interfaces (mapping internal exit angles $\theta_{\text{glass}}$ via Snell's law $\theta_{\text{air}} = \arcsin(n_{\text{sub}}\sin\theta_{\text{glass}})$ and reversing the physical layer stack on glass–air exit faces).
 2. **Chipman Parallel-Transported Jones Pupil Analysis**: Removes the pure-geometry $\mathrm{SO}(2)$ polar-projection rotation $Q_{\text{geom}}(P_x, P_y) = J_{\text{ideal}}(P_x, P_y)$ present in raw high-NA 3D Jones projections via $J_{\text{PT}} = Q_{\text{geom}}^\dagger J_{\text{raw}}$, isolating exact physical **Transmittance $T$**, **Diattenuation $D$**, **Retardance $\delta$**, and **Pauli polarization aberrations** to float64 precision (`< 4e-6°` on an ideal reference).
@@ -101,7 +101,7 @@ All metrics below are from a single reproducible run (`configs/high_na_polar_thi
 ## Repository Structure
 
 ```text
-optiland-polar-thinfilm/
+polcoat/
 ├── configs/
 │   └── high_na_polar_thinfilm.yaml         # NA=0.75 objective, VIS-NIR band, optimizer & MC settings
 ├── experiments/
@@ -131,8 +131,8 @@ optiland-polar-thinfilm/
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/GuangyaoZhang/optiland-polar-thinfilm.git
-cd optiland-polar-thinfilm
+git clone https://github.com/GuangyaoZhang/polcoat.git
+cd polcoat
 
 # 2. Install into an existing Python 3.12+ environment with PyTorch & Optiland
 pip install -e . --no-deps
@@ -161,11 +161,11 @@ PYTHONPATH=src python3 experiments/run_polar_thinfilm_study.py
 If you find this benchmark or parallel-transported Optiland thin-film co-design pipeline useful in your research, please cite:
 
 ```bibtex
-@software{zhang2026optiland_polar_thinfilm,
+@software{zhang2026polcoat,
   author       = {Zhang, Guangyao},
-  title        = {optiland-polar-thinfilm: Co-Design of Multilayer Optical Thin-Film Coatings, Jones Pupil Polarization Aberrations, and Vectorial Diffraction PSF in High-NA Optiland Systems},
+  title        = {polcoat: Co-Design of Multilayer Optical Thin-Film Coatings, Jones Pupil Polarization Aberrations, and Vectorial Diffraction PSF in High-NA Optiland Systems},
   year         = {2026},
-  url          = {https://github.com/GuangyaoZhang/optiland-polar-thinfilm},
+  url          = {https://github.com/GuangyaoZhang/polcoat},
   note         = {Built on open-source Optiland and PyTorch}
 }
 ```
