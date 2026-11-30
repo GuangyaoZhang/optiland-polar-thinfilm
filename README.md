@@ -2,6 +2,7 @@
 
 **Co-Design of Multilayer Optical Thin-Film Coatings, Chipman Jones Pupil Polarization Aberrations, and 3D Vectorial Diffraction PSF in High-NA Optiland Systems**
 
+[![CI](https://github.com/GuangyaoZhang/optiland-polar-thinfilm/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/optiland-polar-thinfilm/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![Optiland](https://img.shields.io/badge/Optiland-Thin%20Film%20%26%20Vectorial%20PSF-0b7285.svg)](https://github.com/HarrisonOptical/optiland)
